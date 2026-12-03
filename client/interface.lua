@@ -266,6 +266,23 @@ function Cobalt.Functions.AlertDialog(data, timeout)
     return interfaces:alertDialog(data, timeout, caller())
 end
 
+---@param task InterfaceTask
+function Cobalt.Functions.ShowTask(task)
+    if ready() then interfaces:showTask(task, caller()) end
+end
+
+---@param id string
+---@param patch table fields to change; false removes one
+function Cobalt.Functions.UpdateTask(id, patch)
+    if ready() then interfaces:updateTask(id, patch, caller()) end
+end
+
+---@param id string
+---@param patch? table last fields to hold on screen, such as a summary
+function Cobalt.Functions.EndTask(id, patch)
+    if ready() then interfaces:endTask(id, patch, caller()) end
+end
+
 ---@type table<string, { item: table, resource: string, order: integer }>
 local radialItems <const> = {}
 
@@ -354,6 +371,7 @@ for _, name in ipairs({
     'SkillCheck',
     'RegisterContext', 'ShowContext', 'HideContext',
     'InputDialog', 'AlertDialog',
+    'ShowTask', 'UpdateTask', 'EndTask',
     'AddRadialItem', 'RemoveRadialItem', 'RegisterRadial', 'HideRadial', 'DisableRadial',
 }) do
     exports(name, Cobalt.Functions[name])

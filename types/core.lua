@@ -724,6 +724,20 @@ function Functions.InputDialog(heading, rows, options) end
 function Functions.AlertDialog(data, timeout) end
 
 ---**Client.**
+---@param task InterfaceTask
+function Functions.ShowTask(task) end
+
+---**Client.**
+---@param id string
+---@param patch table
+function Functions.UpdateTask(id, patch) end
+
+---**Client.**
+---@param id string
+---@param patch? table
+function Functions.EndTask(id, patch) end
+
+---**Client.**
 ---@param items InterfaceRadialItem|InterfaceRadialItem[]
 function Functions.AddRadialItem(items) end
 

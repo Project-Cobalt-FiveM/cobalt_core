@@ -259,6 +259,22 @@ function CobaltCoreExports:InputDialog(heading, rows, options) end
 ---@return 'confirm'|'cancel'|nil
 function CobaltCoreExports:AlertDialog(data, timeout) end
 
+---**Client.** Shows a task card on the right of the screen, or replaces the calling resource's card with the same id.
+---The newest task shows; the one under it comes back when it ends. Ends when the calling resource stops or the character unloads.
+---[Task tracker](/cobalt_interfaces/tasks) covers every field.
+---@param task InterfaceTask
+function CobaltCoreExports:ShowTask(task) end
+
+---**Client.** Sets the given fields of a task; a field set to false is removed.
+---@param id string
+---@param patch table
+function CobaltCoreExports:UpdateTask(id, patch) end
+
+---**Client.** Removes a task at once, or with `patch` holds those last fields (a summary, a reward) for a few seconds first.
+---@param id string
+---@param patch? table
+function CobaltCoreExports:EndTask(id, patch) end
+
 ---**Client.** Adds items to the radial menu.
 ---@param items InterfaceRadialItem|InterfaceRadialItem[]
 function CobaltCoreExports:AddRadialItem(items) end
